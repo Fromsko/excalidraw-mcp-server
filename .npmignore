@@ -1,0 +1,66 @@
+# Source files (only publish compiled dist)
+src/
+frontend/src/
+*.ts
+!*.d.ts
+tsconfig.json
+vite.config.js
+
+# Development files
+.vscode/
+.cursor/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.test
+
+# Cache and temp files
+.cache/
+.temp/
+.tmp/
+node_modules/.cache/
+
+# Testing
+coverage/
+.nyc_output/
+test/
+tests/
+__tests__/
+*.test.js
+*.test.ts
+*.spec.js
+*.spec.ts
+
+# Documentation (keep README.md)
+docs/
+examples/
+.github/
+
+# IDE files
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# npm
+.npmrc
+
+# Lock files (optional - some prefer to include)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

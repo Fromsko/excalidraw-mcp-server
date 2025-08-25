@@ -1,22 +1,27 @@
 # MCP Excalidraw Server: Advanced Live Visual Diagramming with AI Integration
 
+> **📦 This is a fork and npm package version maintained by [@fromsko](https://github.com/fromsko)**  
+> **🙏 Original project by [@yctimlin](https://github.com/yctimlin/mcp_excalidraw)**  
+> **📋 Package name: `@fromsko/excalidraw-mcp-server`**
+
 A comprehensive **TypeScript-based** system that combines **Excalidraw's powerful drawing capabilities** with **Model Context Protocol (MCP)** integration, enabling AI agents to create and manipulate diagrams in real-time on a live canvas.
 
 ## 🚦 Current Status & Version Information
 
 > **📋 Choose Your Installation Method**
 
-| Version | Status | Recommended For |
-|---------|--------|----------------|
-| **Local Development** | ✅ **FULLY TESTED** | **🎯 RECOMMENDED** |
-| **NPM Published** | 🔧 **DEBUGGING IN PROGRESS** | Development testing |
-| **Docker Version** | 🔧 **UNDER DEVELOPMENT** | Future deployment |
+| Version               | Status                       | Recommended For     |
+| --------------------- | ---------------------------- | ------------------- |
+| **Local Development** | ✅ **FULLY TESTED**          | **🎯 RECOMMENDED**  |
+| **NPM Published**     | 🔧 **DEBUGGING IN PROGRESS** | Development testing |
+| **Docker Version**    | 🔧 **UNDER DEVELOPMENT**     | Future deployment   |
 
 ### **Current Recommendation: Local Development**
 
 For the most stable experience, we recommend using the local development setup. We're actively working on improving the NPM package and Docker deployment options.
 
 ### **Development Notes**
+
 - **NPM Package**: Currently debugging MCP tool registration issues
 - **Docker Version**: Improving canvas synchronization reliability
 - **Local Version**: ✅ All features fully functional
@@ -35,7 +40,7 @@ For the most stable experience, we recommend using the local development setup. 
 
 [![MCP Excalidraw Demo](https://img.youtube.com/vi/RRN7AF7QIew/maxresdefault.jpg)](https://youtu.be/RRN7AF7QIew)
 
-*Watch how AI agents create and manipulate diagrams in real-time on the live canvas*
+_Watch how AI agents create and manipulate diagrams in real-time on the live canvas_
 
 ## 🏛️ Architecture Overview
 
@@ -55,28 +60,33 @@ For the most stable experience, we recommend using the local development setup. 
 ## 🌟 Key Features
 
 ### **Modern TypeScript Architecture**
+
 - **Full TypeScript Migration**: Complete type safety for backend and frontend
 - **Comprehensive Type Definitions**: Excalidraw elements, API responses, WebSocket messages
 - **Strict Type Checking**: Enhanced development experience and compile-time error detection
 - **Type-Safe React Components**: TSX components with proper props typing
 
 ### **Real-time Canvas Integration**
+
 - Elements created via MCP appear instantly on the live canvas
 - WebSocket-based real-time synchronization
 - Multi-client support with live updates
 
 ### **Production-Ready Interface**
+
 - Clean, minimal UI with connection status
 - Simple "Clear Canvas" functionality
 - No development clutter or debug information
 
 ### **Comprehensive MCP API**
+
 - **Element Creation**: rectangles, ellipses, diamonds, arrows, text, lines
 - **Element Management**: update, delete, query with filters
 - **Batch Operations**: create multiple elements in one call
 - **Advanced Features**: grouping, alignment, distribution, locking
 
 ### **Robust Architecture**
+
 - TypeScript-based Express.js backend with REST API + WebSocket
 - React frontend with official Excalidraw package and TypeScript
 - Dual-path element loading for reliability
@@ -89,13 +99,15 @@ For the most stable experience, we recommend using the local development setup. 
 > **Most stable and feature-complete option**
 
 #### **1. Clone the Repository**
+
 ```bash
-git clone https://github.com/yctimlin/mcp_excalidraw.git
-cd mcp_excalidraw
+git clone https://github.com/fromsko/excalidraw-mcp-server.git
+cd excalidraw-mcp-server
 npm install
 ```
 
 #### **2. Build the Frontend**
+
 ```bash
 npm run build
 ```
@@ -103,33 +115,41 @@ npm run build
 #### **3. Start the System**
 
 ##### **Option A: Production Mode (Recommended)**
+
 ```bash
 # Start canvas server (serves frontend + API)
 npm run canvas
 ```
 
 ##### **Option B: Development Mode**
+
 ```bash
 # Start both canvas server and Vite dev server
 npm run dev
 ```
 
 #### **4. Access the Canvas**
+
 Open your browser and navigate to:
+
 ```
 http://localhost:3000
 ```
 
 ### **🔧 Alternative Installation Methods (In Development)**
 
-#### **NPM Package (Beta)**
+#### **NPM Package (@fromsko/excalidraw-mcp-server)**
+
 ```bash
-# Currently debugging tool registration - feedback welcome!
-npm install -g mcp-excalidraw-server
-npx mcp-excalidraw-server
+# Install globally
+npm install -g @fromsko/excalidraw-mcp-server
+
+# Or run directly
+npx @fromsko/excalidraw-mcp-server
 ```
 
 #### **Docker Version (Coming Soon)**
+
 ```bash
 # Canvas sync improvements in progress
 docker run -p 3000:3000 mcp-excalidraw-server
@@ -137,35 +157,38 @@ docker run -p 3000:3000 mcp-excalidraw-server
 
 ## 🔧 Available Scripts
 
-| Script | Description |
-|--------|-------------|
-| `npm start` | Build and start MCP server (`dist/index.js`) |
-| `npm run canvas` | Build and start canvas server (`dist/server.js`) |
-| `npm run build` | Build both frontend and TypeScript backend |
-| `npm run build:frontend` | Build React frontend only |
-| `npm run build:server` | Compile TypeScript backend to JavaScript |
-| `npm run dev` | Start TypeScript watch mode + Vite dev server |
-| `npm run type-check` | Run TypeScript type checking without compilation |
-| `npm run production` | Build + start in production mode |
+| Script                   | Description                                      |
+| ------------------------ | ------------------------------------------------ |
+| `npm start`              | Build and start MCP server (`dist/index.js`)     |
+| `npm run canvas`         | Build and start canvas server (`dist/server.js`) |
+| `npm run build`          | Build both frontend and TypeScript backend       |
+| `npm run build:frontend` | Build React frontend only                        |
+| `npm run build:server`   | Compile TypeScript backend to JavaScript         |
+| `npm run dev`            | Start TypeScript watch mode + Vite dev server    |
+| `npm run type-check`     | Run TypeScript type checking without compilation |
+| `npm run production`     | Build + start in production mode                 |
 
 ## 🎯 Usage Guide
 
 ### **For End Users**
+
 1. Open the canvas at `http://localhost:3000`
 2. Check connection status (should show "Connected")
 3. AI agents can now create diagrams that appear in real-time
 4. Use "Clear Canvas" to remove all elements
 
 ### **For AI Agents (via MCP)**
+
 The MCP server provides these tools for creating visual diagrams:
 
 #### **Basic Element Creation**
+
 ```javascript
 // Create a rectangle
 {
   "type": "rectangle",
   "x": 100,
-  "y": 100, 
+  "y": 100,
   "width": 200,
   "height": 100,
   "backgroundColor": "#e3f2fd",
@@ -175,6 +198,7 @@ The MCP server provides these tools for creating visual diagrams:
 ```
 
 #### **Create Text Elements**
+
 ```javascript
 {
   "type": "text",
@@ -187,6 +211,7 @@ The MCP server provides these tools for creating visual diagrams:
 ```
 
 #### **Create Arrows & Lines**
+
 ```javascript
 {
   "type": "arrow",
@@ -200,6 +225,7 @@ The MCP server provides these tools for creating visual diagrams:
 ```
 
 #### **Batch Creation for Complex Diagrams**
+
 ```javascript
 {
   "elements": [
@@ -213,7 +239,7 @@ The MCP server provides these tools for creating visual diagrams:
       "strokeColor": "#ff9800"
     },
     {
-      "type": "text", 
+      "type": "text",
       "x": 130,
       "y": 125,
       "text": "Start",
@@ -231,44 +257,46 @@ For the **local development version** (most stable), add this configuration to y
 
 ```json
 {
-  "mcpServers": {
-    "excalidraw": {
-      "command": "node",
-      "args": ["/absolute/path/to/mcp_excalidraw/dist/index.js"]
-    }
-  }
+	"mcpServers": {
+		"excalidraw": {
+			"command": "node",
+			"args": ["/absolute/path/to/mcp_excalidraw/dist/index.js"]
+		}
+	}
 }
 ```
 
-**Important**: Replace `/absolute/path/to/mcp_excalidraw` with the actual absolute path to your cloned repository. Note that the path now points to `dist/index.js` (the compiled TypeScript output).
+**Important**: Replace `/absolute/path/to/excalidraw-mcp-server` with the actual absolute path to your cloned repository. Note that the path now points to `dist/index.js` (the compiled TypeScript output).
 
 ### **🔧 Alternative Configurations (Beta)**
 
-#### **NPM Package (Beta Testing)**
+#### **NPM Package (@fromsko/excalidraw-mcp-server)**
+
 ```json
 {
-  "mcpServers": {
-    "excalidraw": {
-      "command": "npx",
-      "args": ["-y", "mcp-excalidraw-server"]
-    }
-  }
+	"mcpServers": {
+		"excalidraw": {
+			"command": "npx",
+			"args": ["-y", "@fromsko/excalidraw-mcp-server"]
+		}
+	}
 }
 ```
-*Currently debugging tool registration - let us know if you encounter issues!*
 
 #### **Docker Version (Coming Soon)**
+
 ```json
 {
-  "mcpServers": {
-    "excalidraw": {
-      "command": "docker",
-      "args": ["run", "-i", "--rm", "mcp-excalidraw-server"]
-    }
-  }
+	"mcpServers": {
+		"excalidraw": {
+			"command": "docker",
+			"args": ["run", "-i", "--rm", "mcp-excalidraw-server"]
+		}
+	}
 }
 ```
-*Canvas sync improvements in progress.*
+
+_Canvas sync improvements in progress._
 
 ## 🔧 Integration with Other Tools
 
@@ -278,12 +306,12 @@ Add to your `.cursor/mcp.json`:
 
 ```json
 {
-  "mcpServers": {
-    "excalidraw": {
-      "command": "node",
-      "args": ["/absolute/path/to/mcp_excalidraw/dist/index.js"]
-    }
-  }
+	"mcpServers": {
+		"excalidraw": {
+			"command": "node",
+			"args": ["/absolute/path/to/excalidraw-mcp-server/dist/index.js"]
+		}
+	}
 }
 ```
 
@@ -293,52 +321,55 @@ For VS Code MCP extension, add to your settings:
 
 ```json
 {
-  "mcp": {
-    "servers": {
-      "excalidraw": {
-        "command": "node",
-        "args": ["/absolute/path/to/mcp_excalidraw/dist/index.js"]
-      }
-    }
-  }
+	"mcp": {
+		"servers": {
+			"excalidraw": {
+				"command": "node",
+				"args": ["/absolute/path/to/excalidraw-mcp-server/dist/index.js"]
+			}
+		}
+	}
 }
 ```
 
 ## 🛠️ Environment Variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `EXPRESS_SERVER_URL` | `http://localhost:3000` | Canvas server URL for MCP sync |
-| `ENABLE_CANVAS_SYNC` | `true` | Enable/disable canvas synchronization |
-| `DEBUG` | `false` | Enable debug logging |
-| `PORT` | `3000` | Canvas server port |
-| `HOST` | `localhost` | Canvas server host |
+| Variable             | Default                 | Description                           |
+| -------------------- | ----------------------- | ------------------------------------- |
+| `EXPRESS_SERVER_URL` | `http://localhost:3000` | Canvas server URL for MCP sync        |
+| `ENABLE_CANVAS_SYNC` | `true`                  | Enable/disable canvas synchronization |
+| `DEBUG`              | `false`                 | Enable debug logging                  |
+| `PORT`               | `3000`                  | Canvas server port                    |
+| `HOST`               | `localhost`             | Canvas server host                    |
 
 ## 📊 API Endpoints
 
 The canvas server provides these REST endpoints:
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/elements` | Get all elements |
-| `POST` | `/api/elements` | Create new element |
-| `PUT` | `/api/elements/:id` | Update element |
-| `DELETE` | `/api/elements/:id` | Delete element |
-| `POST` | `/api/elements/batch` | Create multiple elements |
-| `GET` | `/health` | Server health check |
+| Method   | Endpoint              | Description              |
+| -------- | --------------------- | ------------------------ |
+| `GET`    | `/api/elements`       | Get all elements         |
+| `POST`   | `/api/elements`       | Create new element       |
+| `PUT`    | `/api/elements/:id`   | Update element           |
+| `DELETE` | `/api/elements/:id`   | Delete element           |
+| `POST`   | `/api/elements/batch` | Create multiple elements |
+| `GET`    | `/health`             | Server health check      |
 
 ## 🎨 MCP Tools Available
 
 ### **Element Management**
+
 - `create_element` - Create any type of Excalidraw element
 - `update_element` - Modify existing elements
 - `delete_element` - Remove elements
 - `query_elements` - Search elements with filters
 
 ### **Batch Operations**
+
 - `batch_create_elements` - Create complex diagrams in one call
 
-### **Element Organization**  
+### **Element Organization**
+
 - `group_elements` - Group multiple elements
 - `ungroup_elements` - Ungroup element groups
 - `align_elements` - Align elements (left, center, right, top, middle, bottom)
@@ -346,11 +377,13 @@ The canvas server provides these REST endpoints:
 - `lock_elements` / `unlock_elements` - Lock/unlock elements
 
 ### **Resource Access**
+
 - `get_resource` - Access scene, library, theme, or elements data
 
 ## 🏗️ Development Architecture
 
 ### **Frontend** (`frontend/src/`)
+
 - **React + TypeScript**: Modern TSX components with full type safety
 - **Vite Build System**: Fast development and optimized production builds
 - **Official Excalidraw**: `@excalidraw/excalidraw` package with TypeScript types
@@ -358,18 +391,21 @@ The canvas server provides these REST endpoints:
 - **Clean UI**: Production-ready interface with proper TypeScript typing
 
 ### **Canvas Server** (`src/server.ts` → `dist/server.js`)
+
 - **TypeScript + Express.js**: Fully typed REST API + static file serving
-- **WebSocket**: Type-safe real-time client communication  
+- **WebSocket**: Type-safe real-time client communication
 - **Element Storage**: In-memory with comprehensive type definitions
 - **CORS**: Cross-origin support with proper typing
 
 ### **MCP Server** (`src/index.ts` → `dist/index.js`)
+
 - **TypeScript MCP Protocol**: Type-safe Model Context Protocol implementation
 - **Canvas Sync**: Strongly typed HTTP requests to canvas server
 - **Element Management**: Full CRUD operations with comprehensive type checking
 - **Batch Support**: Type-safe complex diagram creation
 
 ### **Type System** (`src/types.ts`)
+
 - **Excalidraw Element Types**: Complete type definitions for all element types
 - **API Response Types**: Strongly typed REST API interfaces
 - **WebSocket Message Types**: Type-safe real-time communication
@@ -378,31 +414,37 @@ The canvas server provides these REST endpoints:
 ## 🐛 Troubleshooting
 
 ### **NPM Package Issues**
+
 - **Symptoms**: MCP tools not registering properly
 - **Temporary Solution**: Use local development setup
 - **Status**: Actively debugging - updates coming soon
 
 ### **Docker Version Notes**
+
 - **Symptoms**: Elements may not sync to canvas immediately
 - **Temporary Solution**: Use local development setup
 - **Status**: Improving synchronization reliability
 
 ### **Canvas Not Loading**
+
 - Ensure `npm run build` completed successfully
 - Check that `dist/index.html` exists
 - Verify canvas server is running on port 3000
 
 ### **Elements Not Syncing**
+
 - Confirm MCP server is running (`npm start`)
 - Check `ENABLE_CANVAS_SYNC=true` in environment
 - Verify canvas server is accessible at `EXPRESS_SERVER_URL`
 
-### **WebSocket Connection Issues**  
+### **WebSocket Connection Issues**
+
 - Check browser console for WebSocket errors
 - Ensure no firewall blocking WebSocket connections
 - Try refreshing the browser page
 
 ### **Build Errors**
+
 - Delete `node_modules` and run `npm install`
 - Check Node.js version (requires 16+)
 - Ensure all dependencies are installed
@@ -412,7 +454,7 @@ The canvas server provides these REST endpoints:
 ## 📋 Project Structure
 
 ```
-mcp_excalidraw/
+excalidraw-mcp-server/
 ├── frontend/
 │   ├── src/
 │   │   ├── App.tsx          # Main React component (TypeScript)
@@ -449,6 +491,24 @@ mcp_excalidraw/
 ## 🤝 Contributing
 
 We welcome contributions! If you're experiencing issues with the NPM package or Docker version, please:
+
+## 🙏 Acknowledgments
+
+- **Original Author**: [@yctimlin](https://github.com/yctimlin) - Thank you for creating this amazing project!
+- **Original Repository**: [mcp_excalidraw](https://github.com/yctimlin/mcp_excalidraw)
+- **Excalidraw Team**: For the fantastic drawing library
+- **MCP Community**: For the Model Context Protocol
+
+## 📜 Contributors
+
+- **[@yctimlin](https://github.com/yctimlin)** - Original creator and developer
+- **[@fromsko](https://github.com/fromsko)** - Package maintainer and fork contributor
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+**Note**: This is a fork of the original project by yctimlin. All credit for the original implementation goes to the original author.
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
